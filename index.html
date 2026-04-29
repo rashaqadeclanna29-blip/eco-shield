@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ECO-SHIELD | Analisis Finansial</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+body {
+    font-family: sans-serif;
+    background: linear-gradient(135deg, #0f172a, #020617);
+    color: white;
+}
+.card {
+    background: rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 20px;
+}
+</style>
+</head>
+
+<body class="p-6">
+
+<h1 class="text-4xl font-bold text-center text-green-400">
+ECO-SHIELD
+</h1>
+
+<p class="text-center text-gray-300 mt-2">
+Break-even hanya 167L/bulan • ROI petani hingga 2000%
+</p>
+
+<div class="grid md:grid-cols-2 gap-6 mt-8">
+
+<!-- BEP -->
+<div class="card">
+<h2 class="text-xl font-bold mb-4">Analisis Break-Even Point</h2>
+<canvas id="bepChart"></canvas>
+
+<p class="mt-4 text-green-400 font-bold">
+BEP: 167 Liter/bulan
+</p>
+
+<p class="text-sm text-gray-400">
+Titik di mana pendapatan = biaya (tidak untung/tidak rugi)
+</p>
+</div>
+
+<!-- COST -->
+<div class="card">
+<h2 class="text-xl font-bold mb-4">Biaya vs Harga</h2>
+<canvas id="costChart"></canvas>
+</div>
+
+</div>
+
+<!-- ROI -->
+<div class="grid md:grid-cols-3 gap-6 mt-8">
+
+<div class="card text-center">
+<h3 class="font-bold">ROI Produsen</h3>
+<p class="text-3xl text-green-400 font-bold">40%</p>
+<p>Rp5.000/liter</p>
+</div>
+
+<div class="card text-center">
+<h3 class="font-bold">ROI Petani</h3>
+<p class="text-3xl text-green-400 font-bold">2000%</p>
+<p>20x lipat</p>
+</div>
+
+<div class="card text-center">
+<h3 class="font-bold">Profit 100L</h3>
+<p class="text-3xl text-green-400 font-bold">Rp500.000</p>
+</div>
+
+</div>
+
+<!-- PERBANDINGAN -->
+<div class="card mt-8">
+<h2 class="text-xl font-bold mb-4">Dampak ke Petani</h2>
+<canvas id="farmerChart"></canvas>
+
+<p class="mt-4 text-green-400 font-bold text-center">
+Rp250 → menyelamatkan hingga Rp5.000/kg
+</p>
+</div>
+
+<script>
+
+// BEP
+new Chart(document.getElementById('bepChart'), {
+type: 'line',
+data: {
+labels: ['0','50','100','150','167','200'],
+datasets: [
+{
+label: 'Biaya',
+data: [300000,925000,1550000,2175000,2387500,2750000],
+borderColor: 'red'
+},
+{
+label: 'Pendapatan',
+data: [0,875000,1750000,2625000,2922500,3500000],
+borderColor: 'green'
+}
+]
+}
+});
+
+// COST
+new Chart(document.getElementById('costChart'), {
+type: 'bar',
+data: {
+labels: ['HPP','Harga Jual','Margin'],
+datasets: [{
+data: [12500,17500,5000]
+}]
+}
+});
+
+// PETANI
+new Chart(document.getElementById('farmerChart'), {
+type: 'bar',
+data: {
+labels: ['Biaya Coating','Kerugian Dicegah'],
+datasets: [{
+data: [250,5000]
+}]
+}
+});
+
+</script>
+
+</body>
+</html>
